@@ -37,8 +37,8 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     vec3 col = uColor * pattern;
 
     // Add subtle glow at center
-    col += uColor * 0.3 * exp(-d * 3.0);
+    col += uColor * 0.5 * exp(-d * 3.0)+vec3(0.5);
 
     // Output to screen
-    fragColor = vec4(col, 1.0);
+    fragColor = vec4(vec3(0.5), 1.0);
 }

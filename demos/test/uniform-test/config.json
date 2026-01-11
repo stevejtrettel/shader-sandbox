@@ -1,7 +1,10 @@
 {
   "title": "Uniform Controls Test",
-  "layout": "split",
+  "layout": "ui",
   "controls": true,
+
+  "Image": {},
+
   "uniforms": {
     "uSpeed": {
       "type": "float",
@@ -45,6 +48,5 @@
       "max": [1.0, 1.0],
       "label": "Center Position"
     }
-  },
-  "Image": {}
+  }
 }
