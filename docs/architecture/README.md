@@ -198,16 +198,20 @@ D010); entry points `main()` / `shade(Fragment)` / `mainImage`-desugared
 Interim: Shadertoy vocabulary mixes freely (O014, final call before
 public release).
 
-The IR **paper check is done** ([PAPER_CHECK.md](PAPER_CHECK.md), seven
-corpus projects): the eight ops sufficed; findings F1, F3–F8 remain
-open there and are settled as the types are written.
+The IR **paper check is done and resolved** ([PAPER_CHECK.md](PAPER_CHECK.md),
+seven corpus projects): the eight ops sufficed, and its findings became
+D030–D034. F4 and F8 settled with the types (`WatchedInput` and
+`ResolutionDomain`), and the group read-spelling rule is D035.
 
-**The next concrete action is the first code of the rebuild: the
-schedule-IR module** — typed structures + validator for the eight ops,
-pure data, no GPU, unit-tested. Then Stage 1 (ROADMAP.md): the
-executor with the Shadertoy desugarer as its first client, goldens
-frozen from the current engine. Remaining open questions are listed at
-the end of DECISIONS.md, none of which block starting.
+**The schedule module — the first code of the rebuild — is built:**
+`src/plan/` holds the typed structures and validator for the eight ops
+(pure data, no GPU), with the seven paper-check projects passing as its
+unit-test corpus (`tests/plan/`). The exact folder shape inside
+`src/plan/` may still be renamed. **The next concrete action is
+Stage 1 (ROADMAP.md):** the executor with the Shadertoy desugarer as
+its first client, goldens frozen from the current engine. Remaining
+open questions are listed at the end of DECISIONS.md, none of which
+block starting.
 
 ## Maintenance rules
 

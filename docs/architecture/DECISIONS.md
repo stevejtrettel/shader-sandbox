@@ -1,6 +1,8 @@
 # Decision log
 
-Last reviewed: 2026-07-15 (full plan rewrite).
+Last reviewed: 2026-07-16 (paper-check resolutions D030–D034; D035 and
+the F4/F8 type settlements ratified with the schedule module,
+`src/plan/`).
 
 Prevents working ideas from quietly becoming permanent API. Rule of this
 rewrite: **a decision is Settled only when a fixture or test validates
@@ -241,6 +243,20 @@ semantics (D028) apply to the control source. Config syntax stays a
 strawman until the Stage 6 LUT fixture freezes it. Origin: paper-check
 finding F7. Ratified 2026-07-16. *Validator: LUT-control fixture
 (Stage 6).*
+
+### D035 — Group reads: `previous` is the snapshot; `current` is an error
+Inside a `Group`, reading `previous` (or explicit `committed(0)`) of a
+resource another member writes is the canonical coupled-field snapshot.
+Reading `current` of one is rejected: both spellings bind to
+committed(0) (D033), but `current` signals the author expects the
+co-member's fresh write — a sequential method — and silently supplying
+the snapshot would run different mathematics (Jacobi where Gauss–Seidel
+was intended). The error names the fix: `Sequence` + `Commit`. This is
+the one place surface spelling carries meaning before canonicalization.
+Group members are `Run` ops of `replace` passes only: commits and
+`modify` writes inside a group contradict the snapshot and are
+rejected. Ratified 2026-07-16. *Validator: IR validator suite
+(implemented — `tests/plan/validate.test.ts`).*
 
 ## Working
 

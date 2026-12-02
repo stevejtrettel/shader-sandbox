@@ -24,19 +24,21 @@ speculative until their fixtures exist.
 Status 2026-07-16: substantially complete. Entry points, built-in names,
 `Fragment`/`shade`/`compute` signatures, snapshot default, uniform
 conflict rule, and `stepsPerFrame` are ratified (D022–D029); five draft
-fixtures exist under `fixtures/`. The **IR paper check is done**
+fixtures exist under `fixtures/`. The **IR paper check is done and resolved**
 ([PAPER_CHECK.md](PAPER_CHECK.md)): seven corpus projects hand-compiled;
-the only missing operation was the explicit step boundary, added as
-`Step` (D030); findings F1, F3–F8 are ledgered there and settle as the
-typed IR is designed. Remaining work below.
+it produced D030–D034 (`Step`, uniform-sourced Repeat counts, the
+schedule/view pass split, commit-indexed version bindings, control-fed
+Initialize). Only F4 and F8 remain, settling inline with the IR types.
+Remaining work below.
 
 Work remaining:
 
-- Specify the **schedule IR** (EXECUTION_MODEL.md) as typed structures
-  with a validator: hazards, cycles, version binding — unit-tested, no
-  GPU. **This is the first code of the rebuild.** The open paper-check
-  findings (F1, F3–F8) are answered in the course of writing these
-  types.
+- ~~Specify the **schedule IR** (EXECUTION_MODEL.md) as typed structures
+  with a validator~~ **Done (2026-07-16):** `src/plan/` — the eight ops,
+  resource/pass/uniform declarations, and the full validation list,
+  unit-tested with the seven paper-check projects as corpus
+  (`tests/plan/`). F4 and F8 settled in the types; the group
+  read-spelling rule is D035.
 - Grow the fixture sample toward full axis coverage (still missing:
   script-uploaded geometry, timelines, tiled export). The sample is a
   floor; the corpus keeps growing.

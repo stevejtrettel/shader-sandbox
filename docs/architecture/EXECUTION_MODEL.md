@@ -166,8 +166,14 @@ scheduled otherwise.
 The plan compiler must:
 
 - Reject reads of undeclared or format-incompatible resources.
-- Reject a `Group` member reading another member's output (that is a
-  `Sequence` + `Commit`, and the error message says so).
+- Reject a `Group` member reading `current` of a resource another member
+  writes — the spelling signals sequential intent a snapshot never
+  satisfies (that is a `Sequence` + `Commit`, and the error message says
+  so). Reading `previous` of a co-member's output is the canonical
+  coupled-field snapshot and is legal (D035).
+- Reject `modify` passes as `Group` members: their in-place writes are
+  immediately visible, contradicting the snapshot; members are `Run` ops
+  of `replace` passes only (D035).
 - Reject reads of `next` outside history/self-feedback declarations.
 - Detect commit-less cycles and report the missing history edge.
 - Bind each read to a specific version so the executor never guesses.

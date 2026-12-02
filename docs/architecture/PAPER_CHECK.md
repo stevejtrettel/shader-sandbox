@@ -4,8 +4,10 @@ The Stage 0 exit test for the schedule IR: hand-compile real corpus
 projects into the IR ops and record what breaks. Seven projects were
 sketched, chosen against the capability axes rather than for comfort.
 Result: **no missing operation was found except the step boundary**,
-which became the `Step` op (D030). Remaining findings are ledgered at
-the end; each needs its own discussion before the typed IR freezes.
+which became the `Step` op (D030). All findings are now resolved; the
+ledger below records where each one landed. The seven schedules in this
+document live on as unit tests of the schedule module
+(`tests/plan/paperCheck.test.ts`).
 
 Sources: `webgl-demos` (`new-demos/schrodinger-double-slit`,
 `new-demos/fluid-2d`, `new-demos/wave-equation-uiuc`) and the draft
@@ -150,11 +152,11 @@ tile loop never enters the IR — the one-executor principle holds.
 | F1 | `Repeat` counts need a uniform source (slider-driven solver iterations), sampled once per display frame per D014 | **resolved — D031 (integer-uniform references, statically bounded, runtime-clamped)** |
 | F2 | The step-counter boundary cannot be inferred from schedule structure | **resolved — D030 (`Step` op)** |
 | F3 | History ring advances per `Commit`; read bindings need one canonical form | **resolved — D033 (commit-indexed `committed(k)`; `current`/`previous(k)` are surface sugar)** |
-| F4 | `resetOn` watch lists mix uniforms (incl. `mat4`) with non-uniform events (`resolution`); the guard's "watched input" needs a type | open — settles inline with the IR types |
+| F4 | `resetOn` watch lists mix uniforms (incl. `mat4`) with non-uniform events (`resolution`); the guard's "watched input" needs a type | **resolved — `WatchedInput` union: uniform / resolution / control (`src/plan/resources.ts`; the control variant is D034's second trigger)** |
 | F5 | Display passes behave nothing like schedule passes (per-view resolution, re-run per tile) | **resolved — D032 (writes-resources ⇒ scheduled; writes-view ⇒ owned by the view, run by `Present`)** |
 | F6 | The ops table's `Run` gloss predated W108; write mode is part of the pass type with mode-specific validator rules | **resolved — W108 updated + EXECUTION_MODEL ops table and validation list** |
 | F7 | Control-sourced resources (the transfer-function LUT) are guarded `Initialize` with a data payload | **resolved — D034 (one guard mechanism, two triggers; syntax frozen by the Stage 6 LUT fixture)** |
-| F8 | Tiling rule refined: fixed-grid never tiled; view-keyed per-pixel resources re-instantiated per tile | open — settles inline with the resource types |
+| F8 | Tiling rule refined: fixed-grid never tiled; view-keyed per-pixel resources re-instantiated per tile | **resolved — `ResolutionDomain` on resources encodes the rule; passes coupling to full-frame neighborhoods declare `fullFrameCoupling` (`src/plan/resources.ts`, `src/plan/passes.ts`)** |
 
 ## What the check validated
 
